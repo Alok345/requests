@@ -19,6 +19,13 @@ increase (see `HTTP persistent connection`_).
 
 A Session object has all the methods of the main Requests API.
 
+.. note::
+
+   A ``Session`` stores cookies and connection-pool state, so create a separate
+   session in each process when using Requests with multiprocessing. Do not
+   share a session created before a process is forked; construct it inside the
+   worker instead.
+
 Let's persist some cookies across requests::
 
     s = requests.Session()
